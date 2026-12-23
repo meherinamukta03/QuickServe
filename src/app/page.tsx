@@ -1,3 +1,9 @@
+import HeroSection from "@/components/home/HeroSection";
+
 export default function Home() {
-  return <main className="min-h-[42vh]" aria-label="QuickServe home page" />;
+  return (
+    <main aria-label="QuickServe home page">
+      <HeroSection />
+    </main>
+  );
 }
