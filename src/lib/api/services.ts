@@ -5,17 +5,20 @@ import type {
   ServicesApiResponse,
 } from "@/types/service";
 
-export class ServiceApiError extends Error {
+export class ApiError extends Error {
   constructor(
     message: string,
-    public readonly status: number
+    public readonly status: number,
+    public readonly fieldErrors?: Record<string, string>
   ) {
     super(message);
-    this.name = "ServiceApiError";
+    this.name = "ApiError";
   }
 }
 
-function buildApiUrl(path: string, params: ServiceQueryParams = {}): string {
+export const ServiceApiError = ApiError;
+
+export function buildApiUrl(path: string, params: object = {}): string {
   const baseUrl = process.env.API_BASE_URL;
 
   if (!baseUrl) {
@@ -36,25 +39,34 @@ function buildApiUrl(path: string, params: ServiceQueryParams = {}): string {
   return url.toString();
 }
 
-async function requestJson<T>(url: string): Promise<T> {
+export async function requestJson<T>(
+  url: string,
+  options: { method?: "GET" | "POST"; body?: unknown } = {}
+): Promise<T> {
   const response = await fetch(url, {
+    method: options.method ?? "GET",
     cache: "no-store",
-    headers: { Accept: "application/json" },
+    headers: {
+      Accept: "application/json",
+      ...(options.body !== undefined ? { "Content-Type": "application/json" } : {}),
+    },
+    ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
   });
 
   const payload = (await response.json().catch(() => null)) as
-    | (T & { message?: string })
+    | (T & { message?: string; errors?: Record<string, string> })
     | null;
 
   if (!response.ok) {
-    throw new ServiceApiError(
-      payload?.message ?? `Services API responded with status ${response.status}.`,
-      response.status
+    throw new ApiError(
+      payload?.message ?? `API responded with status ${response.status}.`,
+      response.status,
+      payload?.errors
     );
   }
 
   if (!payload || typeof payload !== "object") {
-    throw new Error("Invalid response from the services API.");
+    throw new Error("Invalid response from the API.");
   }
 
   return payload;
