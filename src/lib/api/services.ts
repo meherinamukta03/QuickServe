@@ -41,7 +41,7 @@ export function buildApiUrl(path: string, params: object = {}): string {
 
 export async function requestJson<T>(
   url: string,
-  options: { method?: "GET" | "POST"; body?: unknown } = {}
+  options: { method?: "GET" | "POST" | "PUT" | "DELETE"; body?: unknown } = {}
 ): Promise<T> {
   const response = await fetch(url, {
     method: options.method ?? "GET",

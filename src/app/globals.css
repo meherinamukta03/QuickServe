@@ -1425,6 +1425,166 @@ button {
   }
 }
 
+.dashboard-section {
+  padding: 3.5rem 0 5rem;
+  background: var(--color-surface);
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.dashboard-title {
+  margin: 1.15rem 0 0.55rem;
+  color: var(--color-text);
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+
+.dashboard-description {
+  max-width: 620px;
+  margin: 0;
+  color: var(--color-text);
+  opacity: 0.78;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.dashboard-add-button {
+  min-height: 48px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+}
+
+.dashboard-email-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+  padding: 1.2rem 1.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-background);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 4%);
+}
+
+.dashboard-email-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-load-button {
+  min-height: 46px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.dashboard-form-panel {
+  margin-bottom: 2rem;
+}
+
+.provider-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.dashboard-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.dashboard-action-button,
+.dashboard-delete-button {
+  display: inline-flex;
+  min-height: 40px;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 650;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.dashboard-delete-button {
+  border: 1px solid rgb(185 28 28 / 25%);
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.dashboard-delete-button:hover {
+  border-color: #b91c1c;
+  background: #fee2e2;
+}
+
+.dashboard-confirm-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(15 23 42 / 55%);
+}
+
+.dashboard-confirm-dialog {
+  position: relative;
+  width: min(100%, 420px);
+  padding: 2rem 1.75rem 1.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-background);
+  box-shadow: 0 24px 60px rgb(15 23 42 / 25%);
+  text-align: center;
+}
+
+.dashboard-confirm-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.dashboard-confirm-dialog h2 {
+  margin: 0.85rem 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.dashboard-confirm-dialog p {
+  margin: 0;
+  color: var(--color-text);
+  opacity: 0.78;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.dashboard-confirm-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
 .site-footer {
   padding: 3.5rem 0 1.25rem;
   background: var(--color-footer);
@@ -1689,7 +1849,8 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .provider-section {
+  .provider-section,
+  .dashboard-section {
     padding: 2.5rem 0 3.5rem;
   }
 
@@ -1700,6 +1861,16 @@ button {
 
   .provider-intro {
     padding-top: 0;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+
+  .dashboard-add-button {
+    width: 100%;
   }
 }
 
@@ -1826,6 +1997,25 @@ button {
   }
 
   .provider-alert-actions .hero-secondary-button {
+    width: 100%;
+  }
+
+  .dashboard-email-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.1rem;
+  }
+
+  .dashboard-load-button {
+    width: 100%;
+  }
+
+  .provider-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .provider-form-actions button {
     width: 100%;
   }
 }

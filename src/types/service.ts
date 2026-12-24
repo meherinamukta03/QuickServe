@@ -1,5 +1,7 @@
 export interface ServiceProvider {
   name: string;
+  email?: string;
+  phone?: string;
   rating: number;
   completedJobs: number;
 }

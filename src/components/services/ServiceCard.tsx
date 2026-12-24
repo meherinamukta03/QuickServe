@@ -19,6 +19,7 @@ export default function ServiceCard({ service }: { service: Service }) {
             height={360}
             className="catalog-image"
             sizes="(max-width: 480px) 100vw, (max-width: 1100px) 50vw, 33vw"
+            unoptimized={service.image.startsWith("http")}
           />
         ) : (
           <div className="catalog-media-fallback">

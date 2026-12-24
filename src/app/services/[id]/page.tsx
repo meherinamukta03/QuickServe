@@ -102,6 +102,7 @@ export default async function ServiceDetailPage({
                   className="detail-image"
                   sizes="(max-width: 820px) 100vw, 50vw"
                   priority
+                  unoptimized={service.image.startsWith("http")}
                 />
               ) : (
                 <div className="detail-media-fallback">

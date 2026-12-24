@@ -81,6 +81,12 @@ export default function Navbar() {
           >
             Become a Provider
           </Link>
+          <Link
+            className={linkClass(pathname === "/my-services")}
+            href="/my-services"
+          >
+            My Services
+          </Link>
         </div>
 
         <div className="desktop-actions">
@@ -154,6 +160,13 @@ export default function Navbar() {
               onClick={closeMenu}
             >
               Become a Provider
+            </Link>
+            <Link
+              className={linkClass(pathname === "/my-services")}
+              href="/my-services"
+              onClick={closeMenu}
+            >
+              My Services
             </Link>
             <div className="mobile-actions">
               <Link className="login-link" href="/login" onClick={closeMenu}>
